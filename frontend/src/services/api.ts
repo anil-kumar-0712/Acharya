@@ -1,18 +1,12 @@
 const AUTH_API_URL = '/api/auth';
 const AI_API_URL = '/api/ai';
 
-export interface SendOTPPayload {
-  email: string;
-  name: string;
-}
-
 export interface RegisterPayload {
   name: string;
   age: number;
   email: string;
   password: string;
   targetDomain: string;
-  otp: string;
 }
 
 export interface LoginPayload {
@@ -21,26 +15,7 @@ export interface LoginPayload {
 }
 
 export const apiService = {
-  // 1. Request Gmail 6-digit OTP
-  sendOTP: async (payload: SendOTPPayload) => {
-    try {
-      const response = await fetch(`${AUTH_API_URL}/send-otp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to send verification OTP');
-      }
-      return data;
-    } catch (err: any) {
-      throw err;
-    }
-  },
-
-  // 2. Register with OTP verification
+  // 1. Register account
   register: async (payload: RegisterPayload) => {
     try {
       const response = await fetch(`${AUTH_API_URL}/register`, {

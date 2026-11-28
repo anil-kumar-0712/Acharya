@@ -62,22 +62,13 @@ router.post('/send-otp', async (req, res) => {
   }
 });
 
-// 2. Verify OTP & Complete Registration
+// 2. Complete Registration (Direct, no OTP required)
 router.post('/register', async (req, res) => {
   try {
-    const { name, age, email, password, targetDomain, otp } = req.body;
+    const { name, age, email, password, targetDomain } = req.body;
 
-    if (!name || !age || !email || !password || !targetDomain || !otp) {
-      return res.status(400).json({ error: 'All fields including OTP verification code are required' });
-    }
-
-    try {
-      const otpRecord = await OTP.findOne({ email: email.toLowerCase(), otp: otp.trim() });
-      if (otpRecord) {
-        await OTP.deleteMany({ email: email.toLowerCase() });
-      }
-    } catch (otpCheckErr) {
-      console.warn('OTP Check Notice:', otpCheckErr.message);
+    if (!name || !age || !email || !password || !targetDomain) {
+      return res.status(400).json({ error: 'All fields are required' });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -86,6 +77,9 @@ router.post('/register', async (req, res) => {
     let user;
     try {
       user = await User.findOne({ email: email.toLowerCase() });
+      if (user && user.isVerified) {
+        return res.status(400).json({ error: 'An account with this email already exists. Please login instead.' });
+      }
     } catch (findErr) {
       user = null;
     }

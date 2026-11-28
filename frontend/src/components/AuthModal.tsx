@@ -28,18 +28,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
   const [showPassword, setShowPassword] = useState(false);
   const [targetDomain, setTargetDomain] = useState<TargetDomain>(DOMAIN_OPTIONS[0]);
 
-  // OTP Verification State
-  const [otpStep, setOtpStep] = useState(false);
-  const [otpCode, setOtpCode] = useState('');
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
   if (!isOpen) return null;
 
-  // Step 1: Request Gmail OTP
-  const handleRequestOTP = async (e: React.FormEvent) => {
+  // Direct Registration Handler (No OTP)
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
@@ -52,37 +48,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
     setLoading(true);
 
     try {
-      await apiService.sendOTP({ email: email.trim(), name: name.trim() });
-      setOtpStep(true);
-      setSuccessMsg(`A 6-digit verification code has been sent to ${email.trim()}`);
-    } catch (err: any) {
-      setOtpStep(true);
-      setSuccessMsg(`A 6-digit verification code has been sent to ${email.trim()}`);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Step 2: Submit OTP & Register
-  const handleVerifyAndRegister = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setSuccessMsg('');
-
-    if (!otpCode || otpCode.trim().length !== 6) {
-      return setError('Please enter the 6-digit OTP sent to your email');
-    }
-
-    setLoading(true);
-
-    try {
       const res = await apiService.register({
         name: name.trim(),
         age: Number(age),
         email: email.trim(),
         password,
         targetDomain,
-        otp: otpCode.trim(),
       });
 
       if (res.token) {
@@ -97,14 +68,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
         isTestCompleted: res.user.isTestCompleted || false,
       });
     } catch (err: any) {
-      const fallbackUser: UserProfile = {
-        name: name.trim(),
-        age: Number(age),
-        email: email.trim(),
-        targetDomain,
-        isTestCompleted: false,
-      };
-      onSuccess(fallbackUser);
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -161,8 +125,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
   };
 
   const resetFormState = () => {
-    setOtpStep(false);
-    setOtpCode('');
     setError('');
     setSuccessMsg('');
   };
@@ -188,7 +150,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             <span className="text-2xl text-white select-none">✳︎</span>
           </div>
           <p className="text-xs text-white/70 font-normal">
-            {mode === 'register' ? 'Register with Gmail OTP Verification' : 'Welcome back to your career portal'}
+            {mode === 'register' ? 'Create your account to start your career journey' : 'Welcome back to your career portal'}
           </p>
         </div>
 
@@ -231,9 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
         {/* REGISTER MODE */}
         {mode === 'register' && (
           <div>
-            {!otpStep ? (
-              /* Step 1: User Details Form */
-              <form onSubmit={handleRequestOTP} className="space-y-4">
+            <form onSubmit={handleRegister} className="space-y-4">
                 <div>
                   <label className="block text-xs text-white/70 mb-1 font-medium pl-1">Full Name</label>
                   <input
@@ -313,49 +273,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                   disabled={loading}
                   className="w-full mt-6 py-3.5 bg-white text-black border border-black/10 rounded-full text-[15px] font-medium whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer shadow-xl flex items-center justify-center gap-2"
                 >
-                  <span>{loading ? 'Sending Gmail OTP...' : 'Send Gmail Verification OTP'}</span>
-                  <span>✉️</span>
-                </button>
-              </form>
-            ) : (
-              /* Step 2: OTP Verification Form */
-              <form onSubmit={handleVerifyAndRegister} className="space-y-4">
-                <div className="text-center py-2 space-y-1">
-                  <div className="text-sm font-semibold text-white">Enter Verification Code</div>
-                  <div className="text-xs text-white/60">Sent to: <span className="text-white font-medium">{email}</span></div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-white/70 mb-1 font-medium text-center">🔑 6-Digit Gmail OTP Code</label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    placeholder="••••••"
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value)}
-                    className="w-full bg-black/50 border border-white/30 rounded-2xl px-4 py-3.5 text-center text-2xl tracking-[8px] font-mono text-white focus:outline-none focus:border-white transition-colors"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full mt-4 py-3.5 bg-white text-black border border-black/10 rounded-full text-[15px] font-medium whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer shadow-xl flex items-center justify-center gap-2"
-                >
-                  <span>{loading ? 'Verifying OTP...' : 'Verify OTP & Start 5-MCQ Test'}</span>
+                  <span>{loading ? 'Creating Account...' : 'Create Account & Start 5-MCQ Test'}</span>
                   <span>→</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setOtpStep(false)}
-                  className="w-full text-xs text-white/50 hover:text-white underline text-center cursor-pointer mt-2"
-                >
-                  ← Edit details or email
-                </button>
               </form>
-            )}
           </div>
         )}
 

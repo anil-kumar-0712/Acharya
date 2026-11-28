@@ -64,8 +64,9 @@ export const sendOTPEmail = async (email, otp, userName = 'Candidate') => {
       console.log(`  ➜  OTP email successfully sent via Brevo API to ${email}`);
       return { success: true, mode: 'brevo' };
     } catch (err) {
-      console.error(`  ➜  Brevo API Error:`, err.message);
-      return { success: false, error: err.message };
+      const detail = err.cause ? `${err.message} (${err.cause.code || err.cause.message})` : err.message;
+      console.error(`  ➜  Brevo API Error:`, detail);
+      return { success: false, error: detail };
     }
   }
 
