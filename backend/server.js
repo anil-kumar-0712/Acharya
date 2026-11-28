@@ -23,7 +23,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 let PORT = process.env.PORT || 5000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://anilrongali323_db_user:anil123@cluster0.ek7mwvf.mongodb.net/acharya?retryWrites=true&w=majority';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Middleware
 app.use(cors());
@@ -55,23 +55,17 @@ app.get('*', (req, res) => {
 
 // Connect to MongoDB Atlas (db: 'acharya')
 const connectDB = async () => {
-  const directURI = 'mongodb://anilrongali323_db_user:anil123@ac-v7nalij-shard-00-00.ek7mwvf.mongodb.net:27017,ac-v7nalij-shard-00-01.ek7mwvf.mongodb.net:27017,ac-v7nalij-shard-00-02.ek7mwvf.mongodb.net:27017/acharya?ssl=true&replicaSet=atlas-13dkn4-shard-0&authSource=admin&retryWrites=true&w=majority';
-  
-  try {
-    await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
-    console.log(`  ➜  Database: Connected to MongoDB Atlas via SRV (DB: acharya)`);
-    await seedInitialDomains();
+  if (!MONGODB_URI) {
+    console.warn('  ➜  Database Notice: MONGODB_URI is not set in environment variables.');
     return;
-  } catch (srvErr) {
-    console.log(`  ➜  SRV Lookup notice, attempting direct Atlas seedlist connection...`);
   }
 
   try {
-    await mongoose.connect(directURI, { serverSelectionTimeoutMS: 5000 });
-    console.log(`  ➜  Database: Connected to MongoDB Atlas via direct seedlist (DB: acharya)`);
+    await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+    console.log(`  ➜  Database: Connected to MongoDB Atlas (DB: acharya)`);
     await seedInitialDomains();
-  } catch (directErr) {
-    console.log(`  ➜  Database Notice: ${directErr.message}`);
+  } catch (err) {
+    console.log(`  ➜  Database Notice: ${err.message}`);
     console.log(`  ➜  Note: If IP is restricted, whitelist 0.0.0.0/0 in MongoDB Atlas -> Network Access tab.`);
   }
 };

@@ -294,7 +294,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
           if (voices.length > 0) {
             setAvailableVoices(voices);
           }
-        } catch (e) {}
+        } catch (e) { }
       };
 
       loadVoices();
@@ -319,7 +319,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
       utterance.pitch = 1.0;
 
       const voices = availableVoices.length > 0 ? availableVoices : window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => 
+      const preferredVoice = voices.find(v =>
         (v.lang.includes('en-US') || v.lang.includes('en-GB') || v.lang.includes('en')) &&
         (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Zira') || v.name.includes('David') || v.name.includes('Samantha') || v.name.includes('English'))
       ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
@@ -418,7 +418,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
     try {
       if (recognitionRef.current) {
-        try { recognitionRef.current.stop(); } catch(e){}
+        try { recognitionRef.current.stop(); } catch (e) { }
       }
 
       const recognition = new SpeechRecognition();
@@ -458,7 +458,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
-      } catch (e) {}
+      } catch (e) { }
       setIsListening(false);
     }
   };
@@ -566,7 +566,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
     try {
       const geminiReply = await apiService.sendAIChatMessage(text, currentUser);
-      
+
       let replyText = geminiReply;
       if (!replyText) {
         const lower = text.toLowerCase();
@@ -598,17 +598,17 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
   const quickPrompts = currentUser
     ? [
-        `Review my diagnostic score for ${currentUser.targetDomain}`,
-        "What are the top 3 projects to build for my level?",
-        "How do I prepare for technical interviews?",
-        "What salary bracket should I negotiate for?",
-      ]
+      `Review my diagnostic score for ${currentUser.targetDomain}`,
+      "What are the top 3 projects to build for my level?",
+      "How do I prepare for technical interviews?",
+      "What salary bracket should I negotiate for?",
+    ]
     : [
-        "Build me a 6-month roadmap to become an AI Engineer",
-        "How do I transition into Senior Product Management?",
-        "What skills match an analytical problem-solver?",
-        "Salary expectations for Fullstack Developers in 2026",
-      ];
+      "Build me a 6-month roadmap to become an AI Engineer",
+      "How do I transition into Senior Product Management?",
+      "What skills match an analytical problem-solver?",
+      "Salary expectations for Fullstack Developers in 2026",
+    ];
 
   const handleProfileSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -634,14 +634,13 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex bg-[#0c0205] text-white overflow-hidden animate-fade-in-up font-body selection:bg-rose-500 selection:text-white">
-      
+
       {/* ========================================================= */}
       {/* LEFT MENU SIDEBAR (Deep Crimson Dark Theme) */}
       {/* ========================================================= */}
-      <aside className={`w-64 lg:w-72 bg-[#120308] border-r border-[#24060e] flex flex-col justify-between flex-shrink-0 transition-all duration-300 ${
-        sidebarCollapsed ? 'hidden md:flex' : 'flex'
-      }`}>
-        
+      <aside className={`w-64 lg:w-72 bg-[#120308] border-r border-[#24060e] flex flex-col justify-between flex-shrink-0 transition-all duration-300 ${sidebarCollapsed ? 'hidden md:flex' : 'flex'
+        }`}>
+
         {/* Top Branding & User Card */}
         <div className="p-5 border-b border-[#24060e] space-y-4">
           <div className="flex items-center justify-between">
@@ -688,11 +687,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('my-roadmap')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'my-roadmap'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'my-roadmap'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">🎓</span>
             <span className="flex-1">My Roadmap</span>
@@ -700,11 +698,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('advisor')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'advisor'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'advisor'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">💬</span>
             <span className="flex-1">AI Advisor (A.R.I.A)</span>
@@ -712,11 +709,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('learn')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'learn'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'learn'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">📚</span>
             <span className="flex-1">Path-to-Path Learning</span>
@@ -724,11 +720,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('test')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'test'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'test'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">📝</span>
             <span className="flex-1">Take Domain Test</span>
@@ -736,11 +731,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('mock-interview')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'mock-interview'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'mock-interview'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">🎙️</span>
             <span className="flex-1">AI Voice Mock Interview</span>
@@ -753,11 +747,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${
-              activeTab === 'settings'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-full transition-all cursor-pointer text-left ${activeTab === 'settings'
                 ? 'bg-white text-black font-extrabold shadow-xl'
                 : 'text-rose-200/80 hover:bg-[#260711] hover:text-white'
-            }`}
+              }`}
           >
             <span className="text-base">⚙️</span>
             <span className="flex-1">Profile Settings</span>
@@ -790,7 +783,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
       {/* MAIN CONTENT AREA */}
       {/* ========================================================= */}
       <main className="flex-1 flex flex-col h-full overflow-hidden bg-[#0c0205]">
-        
+
         {/* Top Navigation Bar */}
         <header className="h-16 px-6 border-b border-[#24060e] flex items-center justify-between bg-[#120308] flex-shrink-0">
           <div className="flex items-center gap-4">
@@ -823,13 +816,13 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
         {/* Main Content Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          
+
           {/* TAB 1: MY DIAGNOSTIC ROADMAP (SLIDED 11-MODULE ROADMAP) */}
           {activeTab === 'my-roadmap' && (
             <div className="space-y-6">
               {/* Summary Main Card */}
               <div className="bg-[#18040b] border border-[#360918] p-6 sm:p-8 rounded-[28px] space-y-6 shadow-2xl relative">
-                
+
                 {/* Top Badges & Timeline Flex Row */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                   <div className="flex flex-wrap items-center gap-3">
@@ -907,23 +900,21 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                       return (
                         <React.Fragment key={mod.id}>
                           {/* Node Card */}
-                          <div className={`w-80 rounded-[24px] p-6 space-y-4 transition-all relative flex flex-col justify-between ${
-                            isCompleted
+                          <div className={`w-80 rounded-[24px] p-6 space-y-4 transition-all relative flex flex-col justify-between ${isCompleted
                               ? 'bg-[#0e0307] border-2 border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.25)]'
                               : isActive
-                              ? 'bg-[#1a040b] border-2 border-rose-500 shadow-[0_0_25px_rgba(244,63,94,0.35)]'
-                              : 'bg-[#120308] border border-[#360918] opacity-75'
-                          }`}>
+                                ? 'bg-[#1a040b] border-2 border-rose-500 shadow-[0_0_25px_rgba(244,63,94,0.35)]'
+                                : 'bg-[#120308] border border-[#360918] opacity-75'
+                            }`}>
                             <div className="space-y-3">
                               {/* Badges Header */}
                               <div className="flex items-center justify-between">
-                                <span className={`text-[10px] font-bold px-3 py-0.5 rounded-full uppercase ${
-                                  isCompleted
+                                <span className={`text-[10px] font-bold px-3 py-0.5 rounded-full uppercase ${isCompleted
                                     ? 'bg-[#062016] text-emerald-400 border border-[#0d5c3a]'
                                     : isActive
-                                    ? 'bg-[#2b0813] text-rose-200 border border-[#541126]'
-                                    : 'bg-[#240610] text-rose-300/70 border border-[#470d21]'
-                                }`}>
+                                      ? 'bg-[#2b0813] text-rose-200 border border-[#541126]'
+                                      : 'bg-[#240610] text-rose-300/70 border border-[#470d21]'
+                                  }`}>
                                   MODULE {mod.phaseNumber}
                                 </span>
 
@@ -984,7 +975,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                               )}
 
                               {!unlocked && (
-                                <div 
+                                <div
                                   onClick={() => setLockedModalStep({
                                     phase: `Module ${mod.phaseNumber}`,
                                     title: mod.title,
@@ -1004,11 +995,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                           {/* Connecting Line */}
                           {idx < allModules.length - 1 && (
                             <div className="flex items-center justify-center w-8 flex-shrink-0">
-                              <div className={`h-0.5 w-full ${
-                                completedModuleIds.includes(mod.id)
-                                  ? 'bg-emerald-500' 
+                              <div className={`h-0.5 w-full ${completedModuleIds.includes(mod.id)
+                                  ? 'bg-emerald-500'
                                   : 'border-t-2 border-dashed border-rose-500/50'
-                              }`} />
+                                }`} />
                             </div>
                           )}
                         </React.Fragment>
@@ -1033,22 +1023,20 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                     const unlocked = isModuleUnlocked(idx);
 
                     return (
-                      <div key={step.id} className={`p-6 rounded-[24px] border space-y-4 transition-all shadow-xl ${
-                        isCompleted
+                      <div key={step.id} className={`p-6 rounded-[24px] border space-y-4 transition-all shadow-xl ${isCompleted
                           ? 'bg-[#0e0307] border-emerald-500/50'
                           : unlocked
-                          ? 'bg-[#18040b] border-[#360918] hover:border-[#520f26]'
-                          : 'bg-[#120308] border-[#24060e] opacity-75'
-                      }`}>
+                            ? 'bg-[#18040b] border-[#360918] hover:border-[#520f26]'
+                            : 'bg-[#120308] border-[#24060e] opacity-75'
+                        }`}>
                         <div className="flex items-start justify-between gap-4 border-b border-[#2d0714] pb-4">
                           <div className="flex items-start gap-4">
-                            <span className={`w-9 h-9 rounded-full border flex items-center justify-center font-bold text-sm flex-shrink-0 ${
-                              isCompleted
+                            <span className={`w-9 h-9 rounded-full border flex items-center justify-center font-bold text-sm flex-shrink-0 ${isCompleted
                                 ? 'bg-[#062016] border-[#0d5c3a] text-emerald-400'
                                 : unlocked
-                                ? 'bg-[#280812] border-[#4d1021] text-rose-100'
-                                : 'bg-[#1a040b] border-[#330816] text-rose-400/50'
-                            }`}>
+                                  ? 'bg-[#280812] border-[#4d1021] text-rose-100'
+                                  : 'bg-[#1a040b] border-[#330816] text-rose-400/50'
+                              }`}>
                               {idx + 1}
                             </span>
                             <div>
@@ -1117,11 +1105,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                     <div className="text-[11px] text-rose-300/50 mb-1 px-1">
                       {msg.sender === 'user' ? (currentUser ? currentUser.name : 'You') : 'A.R.I.A Agent'} • {msg.timestamp}
                     </div>
-                    <div className={`max-w-2xl px-5 py-3.5 rounded-2xl text-sm sm:text-base leading-relaxed ${
-                      msg.sender === 'user'
+                    <div className={`max-w-2xl px-5 py-3.5 rounded-2xl text-sm sm:text-base leading-relaxed ${msg.sender === 'user'
                         ? 'bg-white text-black font-semibold rounded-tr-none shadow-md'
                         : 'bg-[#240610] border border-[#470d21] text-rose-100 rounded-tl-none shadow-md'
-                    }`}>
+                      }`}>
                       {msg.text}
                     </div>
                   </div>
@@ -1177,7 +1164,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                       📚 Path-to-Path Learning Curriculum (11 Modules)
                     </h3>
                   </div>
-                  
+
                   <div className="bg-[#240610] border border-[#470d21] px-4 py-2 rounded-2xl text-xs text-rose-200">
                     Track Progress: <strong className="text-emerald-400">{completedCount} / {allModules.length} Modules Passed</strong>
                   </div>
@@ -1195,23 +1182,21 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                   const unlocked = isModuleUnlocked(idx);
 
                   return (
-                    <div key={mod.id} className={`p-6 sm:p-7 rounded-[28px] border space-y-5 transition-all shadow-xl ${
-                      isCompleted
+                    <div key={mod.id} className={`p-6 sm:p-7 rounded-[28px] border space-y-5 transition-all shadow-xl ${isCompleted
                         ? 'bg-[#0e0307] border-emerald-500/50'
                         : unlocked
-                        ? 'bg-[#18040b] border-[#360918] hover:border-[#520f26]'
-                        : 'bg-[#120308] border-[#24060e] opacity-75'
-                    }`}>
+                          ? 'bg-[#18040b] border-[#360918] hover:border-[#520f26]'
+                          : 'bg-[#120308] border-[#24060e] opacity-75'
+                      }`}>
                       {/* Module Title Row */}
                       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-[#2d0714] pb-4">
                         <div className="flex items-start gap-4">
-                          <span className={`w-10 h-10 rounded-full border flex items-center justify-center font-extrabold text-sm flex-shrink-0 ${
-                            isCompleted 
-                              ? 'bg-[#062016] border-[#0d5c3a] text-emerald-400' 
+                          <span className={`w-10 h-10 rounded-full border flex items-center justify-center font-extrabold text-sm flex-shrink-0 ${isCompleted
+                              ? 'bg-[#062016] border-[#0d5c3a] text-emerald-400'
                               : unlocked
-                              ? 'bg-[#280812] border-[#4d1021] text-rose-100'
-                              : 'bg-[#1a040b] border-[#330816] text-rose-400/50'
-                          }`}>
+                                ? 'bg-[#280812] border-[#4d1021] text-rose-100'
+                                : 'bg-[#1a040b] border-[#330816] text-rose-400/50'
+                            }`}>
                             {mod.phaseNumber}
                           </span>
                           <div>
@@ -1286,16 +1271,6 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                           </div>
                         </div>
                       </div>
-
-                      {/* Code / Command Snippet */}
-                      {mod.codeOrCommandSnippet && (
-                        <div className="bg-[#0e0206] border border-[#300714] p-4 rounded-2xl space-y-1.5 font-mono">
-                          <div className="text-[11px] text-rose-400/60 font-sans font-bold uppercase tracking-wider">Command / Code Reference Snippet:</div>
-                          <pre className="text-xs text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-                            {mod.codeOrCommandSnippet}
-                          </pre>
-                        </div>
-                      )}
                     </div>
                   );
                 })}
@@ -1319,9 +1294,8 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                   </div>
 
                   {testSubmitted && testScore !== null && (
-                    <div className={`px-4 py-2 rounded-2xl text-xs font-bold border ${
-                      testPassed ? 'bg-[#062016] border-[#0d5c3a] text-emerald-400' : 'bg-[#2b0813] border-[#541126] text-rose-400'
-                    }`}>
+                    <div className={`px-4 py-2 rounded-2xl text-xs font-bold border ${testPassed ? 'bg-[#062016] border-[#0d5c3a] text-emerald-400' : 'bg-[#2b0813] border-[#541126] text-rose-400'
+                      }`}>
                       Result: {testScore} / 5 ({testPassed ? 'Passed' : 'Needs Review'})
                     </div>
                   )}
@@ -1343,7 +1317,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                       Question {testCurrentIdx + 1} of {questionSet.questions.length}
                     </span>
                     <div className="w-36 bg-[#240610] h-2 rounded-full overflow-hidden border border-[#470d21]">
-                      <div 
+                      <div
                         className="bg-rose-500 h-full transition-all duration-300"
                         style={{ width: `${((testCurrentIdx + 1) / questionSet.questions.length) * 100}%` }}
                       />
@@ -1365,15 +1339,13 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                           <div
                             key={optIdx}
                             onClick={() => handleTestOptionSelect(optIdx)}
-                            className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
-                              isSelected
+                            className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${isSelected
                                 ? 'bg-[#2b0813] border-rose-500 text-white shadow-lg'
                                 : 'bg-[#22050e] border-[#420a1c] text-rose-100/80 hover:bg-[#2d0714] hover:text-white'
-                            }`}
+                              }`}
                           >
-                            <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold flex-shrink-0 ${
-                              isSelected ? 'bg-rose-500 border-rose-400 text-white' : 'border-rose-400/40 text-rose-300/60'
-                            }`}>
+                            <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold flex-shrink-0 ${isSelected ? 'bg-rose-500 border-rose-400 text-white' : 'border-rose-400/40 text-rose-300/60'
+                              }`}>
                               {String.fromCharCode(65 + optIdx)}
                             </span>
                             <span className="text-xs sm:text-sm font-medium leading-relaxed flex-1">
@@ -1426,7 +1398,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                       <h3 className="text-3xl font-extrabold text-white">
                         Your Score: <span className={testPassed ? 'text-emerald-400' : 'text-rose-400'}>{testScore} / 5</span>
                       </h3>
-                      
+
                       {testPassed ? (
                         <div className="space-y-1 pt-1">
                           <div className="inline-block bg-[#062016] border border-[#0d5c3a] text-emerald-400 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
@@ -1480,16 +1452,14 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                       const isCorrect = userAns === q.correctAnswer;
 
                       return (
-                        <div key={idx} className={`p-6 rounded-[24px] border space-y-3 ${
-                          isCorrect
+                        <div key={idx} className={`p-6 rounded-[24px] border space-y-3 ${isCorrect
                             ? 'bg-[#062016]/40 border-[#0d5c3a]'
                             : 'bg-[#2b0813]/40 border-[#541126]'
-                        }`}>
+                          }`}>
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-rose-300/70 uppercase">Question {idx + 1}</span>
-                            <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                              isCorrect ? 'bg-[#062016] text-emerald-400 border border-[#0d5c3a]' : 'bg-[#2b0813] text-rose-400 border border-[#541126]'
-                            }`}>
+                            <span className={`text-xs font-bold px-3 py-1 rounded-full ${isCorrect ? 'bg-[#062016] text-emerald-400 border border-[#0d5c3a]' : 'bg-[#2b0813] text-rose-400 border border-[#541126]'
+                              }`}>
                               {isCorrect ? '✓ Correct (+1)' : '✗ Incorrect (0)'}
                             </span>
                           </div>
@@ -1652,11 +1622,10 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
                         <button
                           onClick={() => playQuestionAudio(interviewCurrentIdx)}
-                          className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer shadow-lg flex items-center gap-2 ${
-                            isSpeaking
+                          className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer shadow-lg flex items-center gap-2 ${isSpeaking
                               ? 'bg-[#be123c] text-white animate-pulse border border-rose-400'
                               : 'bg-[#360918] hover:bg-[#520f26] text-rose-100 border border-[#520f26]'
-                          }`}
+                            }`}
                         >
                           <span className="text-sm">🔊</span>
                           <span>{isSpeaking ? 'AI Currently Speaking Question... (Click to Re-play)' : 'Click to Listen / Speak Question Aloud 🔊'}</span>
@@ -1730,18 +1699,16 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
 
                     {/* AI VOICE EVALUATION & CORRECTION DISPLAY CARD */}
                     {interviewEvaluation && (
-                      <div className={`p-6 sm:p-7 rounded-2xl border space-y-5 animate-fade-in-up shadow-2xl ${
-                        interviewEvaluation.isCorrect
+                      <div className={`p-6 sm:p-7 rounded-2xl border space-y-5 animate-fade-in-up shadow-2xl ${interviewEvaluation.isCorrect
                           ? 'bg-[#062016] border-[#0d5c3a]'
                           : 'bg-[#2b0813] border-[#541126]'
-                      }`}>
+                        }`}>
                         <div className="flex justify-between items-center border-b border-white/10 pb-4">
                           <div className="flex items-center gap-3">
                             <span className="text-3xl">{interviewEvaluation.isCorrect ? '✅' : '❌'}</span>
                             <div>
-                              <div className={`text-base font-extrabold uppercase tracking-wider ${
-                                interviewEvaluation.isCorrect ? 'text-emerald-400' : 'text-rose-400'
-                              }`}>
+                              <div className={`text-base font-extrabold uppercase tracking-wider ${interviewEvaluation.isCorrect ? 'text-emerald-400' : 'text-rose-400'
+                                }`}>
                                 {interviewEvaluation.isCorrect ? '✅ VERDICT: CORRECT ANSWER' : '❌ VERDICT: WRONG ANSWER'}
                               </div>
                               <div className="text-xs text-rose-200/80 font-medium mt-0.5">
@@ -1814,14 +1781,12 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                     <div className="space-y-4 text-left max-w-2xl mx-auto pt-2">
                       <h4 className="text-xs text-rose-400 font-bold uppercase tracking-wider">Detailed Performance Breakdown:</h4>
                       {interviewResults.map((res, idx) => (
-                        <div key={idx} className={`p-4 rounded-2xl border space-y-2 ${
-                          res.isCorrect ? 'bg-[#062016]/40 border-emerald-500/30' : 'bg-[#2b0813]/40 border-rose-500/30'
-                        }`}>
+                        <div key={idx} className={`p-4 rounded-2xl border space-y-2 ${res.isCorrect ? 'bg-[#062016]/40 border-emerald-500/30' : 'bg-[#2b0813]/40 border-rose-500/30'
+                          }`}>
                           <div className="flex justify-between items-start gap-2">
                             <span className="text-xs font-bold text-white">Q{idx + 1}: {res.question}</span>
-                            <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase ${
-                              res.isCorrect ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-                            }`}>
+                            <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase ${res.isCorrect ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                              }`}>
                               {res.isCorrect ? 'Correct' : 'Wrong'}
                             </span>
                           </div>
@@ -1860,7 +1825,7 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
           {activeTab === 'settings' && (
             <div className="max-w-xl mx-auto bg-[#18040b] border border-[#360918] p-6 sm:p-8 rounded-[28px] space-y-6 shadow-2xl">
               <h3 className="text-xl font-bold text-white" style={{ fontFamily: 'var(--font-heading)' }}>Account Profile Settings</h3>
-              
+
               {saveSuccess && (
                 <div className="p-3 bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs rounded-full text-center">
                   ✓ Profile updated successfully!
@@ -1988,14 +1953,6 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                             </li>
                           ))}
                         </ul>
-                        {sec.codeSnippet && (
-                          <div className="bg-[#0b0105] border border-[#2e0614] p-3.5 rounded-xl font-mono mt-3">
-                            <div className="text-[10px] text-rose-400/60 font-sans font-bold uppercase tracking-wider mb-1">Code / Command Reference:</div>
-                            <pre className="text-xs text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-                              {sec.codeSnippet}
-                            </pre>
-                          </div>
-                        )}
                       </div>
                     ))}
                   </div>
@@ -2012,15 +1969,6 @@ export const AcharyaPortal: React.FC<AcharyaPortalProps> = ({
                         ))}
                       </ul>
                     </div>
-
-                    {readingMod.codeOrCommandSnippet && (
-                      <div className="bg-[#0b0105] border border-[#2e0614] p-4 rounded-2xl font-mono">
-                        <div className="text-[10px] text-rose-400/60 font-sans font-bold uppercase tracking-wider mb-1">Command / Snippet Reference:</div>
-                        <pre className="text-xs text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-                          {readingMod.codeOrCommandSnippet}
-                        </pre>
-                      </div>
-                    )}
                   </div>
                 )}
 

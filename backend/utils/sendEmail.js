@@ -4,8 +4,15 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const sendOTPEmail = async (email, otp, userName = 'Candidate') => {
-  const gmailUser = process.env.GMAIL_USER || 'anilrongali323@gmail.com';
-  const gmailPass = process.env.GMAIL_APP_PASSWORD || 'vieuisuwukxacany';
+  const gmailUser = (process.env.GMAIL_USER || '').trim();
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+
+  if (!gmailUser || !gmailPass) {
+    return {
+      success: false,
+      error: 'GMAIL_USER or GMAIL_APP_PASSWORD is not configured in environment variables.',
+    };
+  }
 
   const htmlContent = `
     <div style="font-family: Arial, sans-serif; background-color: #09090b; color: #ffffff; padding: 30px; border-radius: 12px; max-width: 500px; margin: 0 auto; border: 1px solid #27272a;">

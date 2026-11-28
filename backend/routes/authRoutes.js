@@ -40,16 +40,24 @@ router.post('/send-otp', async (req, res) => {
       console.warn('DB OTP Storage Notice:', otpErr.message);
     }
 
+    // Log OTP in backend console for local debugging
+    console.log(`  ➜  Generated OTP for ${email}: ${otpCode}`);
+
     // Send email via Nodemailer
-    await sendOTPEmail(email, otpCode, name);
+    const emailResult = await sendOTPEmail(email, otpCode, name);
+    if (!emailResult.success) {
+      return res.status(500).json({
+        error: `Failed to send OTP email: ${emailResult.error || 'SMTP error'}`,
+      });
+    }
 
     return res.status(200).json({
       message: 'Verification OTP code sent to your email inbox.',
     });
   } catch (error) {
     console.error('Send OTP Handler:', error);
-    return res.status(200).json({
-      message: 'Verification OTP sent to your email address.',
+    return res.status(500).json({
+      error: error.message || 'Failed to send verification OTP.',
     });
   }
 });
